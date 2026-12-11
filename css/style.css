@@ -103,6 +103,47 @@ button {
   color: #ffffff;
 }
 
+/* carro de compras y favoritos */
+.cart-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 248, 225, 0.35);
+  background: var(--pink);
+  color: var(--morado);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+
+.favoritos{
+  color:rgb(244, 17, 115)
+}
+
+
+.cart-trigger:hover {
+  transform: translateY(-1px);
+  background: var(--rosa);
+  color: var(--morado)
+}
+
+
+.cart-trigger__count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--morado);
+  color: var(--rosa);
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 
 /* Botón hamburguesa: se muestra solo en móvil. */
 .menu-toggle {
