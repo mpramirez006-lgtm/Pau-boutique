@@ -40,15 +40,16 @@
     <!-- boton para el carro de compras-->
 
       <div class="carro-box">
-      <a class="cart-trigger" aria-label="carro-fav">
+        <button class="cart-trigger" id="cart-trigger" type="button" aria-label="Abrir carrito">
           <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
-          <span class="cart-trigger__count" id="cart-count">0</span>
-                 <!-- boton para los favoritos -->
-    <button class="favoritos" id="favoritos" type="button" aria-label="lista de favoritos">
+          <span class="cart-trigger__count" id="cart-count" aria-live="polite">0</span>
+          <span>Carrito</span>
+        </button>
+        <!-- boton para los favoritos -->
+        <button class="favoritos" id="favoritos" type="button" aria-label="lista de favoritos">
           <i class="fa-solid fa-heart" aria-hidden="true"></i>
         </button>
-       </a>
-</div>
+      </div>
 
 
 
@@ -125,33 +126,44 @@
      <section id="productos" class="productos-PauBoutique">
       <div class="container">
         <div class="section-ProductosPauBoutique">
-      
           <h2>Productos</h2>
           <p >Estilo, encanto y detalles únicos.</p>
         </div>
-
-
-     </section>
-
-
-    <!-- CONTAINER DE LOS PRODUCTOS -->
-     <div class="category-bar" role="tablist" aria-label="Categorías de productos">
-        <button class="category-pill is-active" type="button" data-category="todos" role="tab" aria-selected="true">
-          <i class="fa-solid fa-heart" aria-hidden="true"></i> Todos
-        </button>
-        <button class="category-pill" type="button" data-category="hamburguesas" role="tab" aria-selected="false">
-          <i class="fa-solid fa-web-awesome" aria-hidden="true"></i> Maquillaje
-        </button>
-        <button class="category-pill" type="button" data-category="perros" role="tab" aria-selected="false">
-          <i class="fa-solid fa-cloud" aria-hidden="true"></i> Cabello
-        </button>
-        <button class="category-pill" type="button" data-category="extras" role="tab" aria-selected="false">
-          <i class="fa-solid fa-star" aria-hidden="true"></i> Ropa &amp; Accesorios
-        </button>
+        <!-- Categorías y catálogo -->
+        <div class="category-bar" role="tablist" aria-label="Categorías de productos">
+          <button class="category-pill is-active" type="button" data-category="todos" role="tab" aria-selected="true">
+            <i class="fa-solid fa-heart" aria-hidden="true"></i> Todos
+          </button>
+          <button class="category-pill" type="button" data-category="maquillaje" role="tab" aria-selected="false">
+            <i class="fa-solid fa-web-awesome" aria-hidden="true"></i> Maquillaje
+          </button>
+          <button class="category-pill" type="button" data-category="cabello" role="tab" aria-selected="false">
+            <i class="fa-solid fa-cloud" aria-hidden="true"></i> Cabello
+          </button>
+          <button class="category-pill" type="button" data-category="ropa y accesorios" role="tab" aria-selected="false">
+            <i class="fa-solid fa-star" aria-hidden="true"></i> Ropa &amp; Accesorios
+          </button>
+        </div>
+        <div id="latona-grid" class="products-grid" aria-live="polite"></div>
       </div>
+    </section>
 
-
-    <!-- CARRITO DE COMPRAS -->
+    <!-- Carrito de compras -->
+    <div class="cart-backdrop" id="cart-latona" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Carrito de compras" aria-hidden="true">
+      <div class="cart-drawer__header">
+        <h2>Tu carrito</h2>
+        <button class="cart-close" id="cart-close" type="button" aria-label="Cerrar carrito">&times;</button>
+      </div>
+      <div class="cart-items" id="cart-items" aria-live="polite"></div>
+      <div class="cart-drawer__footer">
+        <p class="cart-total">Total: <strong id="cart-total">$0 MXN</strong></p>
+        <div class="cart-actions">
+          <button class="cart-clear" id="cart-clear" type="button">Vaciar carrito</button>
+          <button class="cart-checkout" id="cart-checkout" type="button">Registrar compra</button>
+        </div>
+      </div>
+    </aside>
 
     <!--PROMOCIONES -->
 
